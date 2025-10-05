@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-transition">
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-plus-circle"></i> Add New Transaction</h1>
+            <p>Record your daily income and expenses in INR</p>
+        </div>
+
+        <div class="card entry-form">
+            <form id="transactionForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="date"><i class="fas fa-calendar"></i> Date</label>
+                        <input type="date" id="date" name="date" value="{{ today }}" required class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount"><i class="fas fa-rupee-sign"></i> Amount (₹)</label>
+                        <input type="number" id="amount" name="amount" step="0.01" placeholder="0.00" required class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category"><i class="fas fa-tags"></i> Category</label>
+                        <select id="category" name="category" required class="form-input">
+                            <option value="">Select a category</option>
+                            {% for category in categories %}
+                            <option value="{{ category.name }}" data-color="{{ category.color }}" data-icon="{{ category.icon }}">
+                                {{ category.icon }} {{ category.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description"><i class="fas fa-file-alt"></i> Description</label>
+                        <input type="text" id="description" name="description" placeholder="Optional description" class="form-input">
+                    </div>
+                </div>
+
+                <div class="type-selector">
+                    <div class="type-option">
+                        <input type="radio" id="expense" name="type" value="expense" checked>
+                        <label for="expense" class="type-label expense">
+                            <i class="fas fa-arrow-up"></i> Expense
+                        </label>
+                    </div>
+                    <div class="type-option">
+                        <input type="radio" id="income" name="type" value="income">
+                        <label for="income" class="type-label income">
+                            <i class="fas fa-arrow-down"></i> Income
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-save"></i> Save Transaction
+                </button>
+            </form>
+        </div>
+
+        <!-- Today's Transactions -->
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-list"></i> Today's Transactions</h3>
+                <button id="refreshToday" class="btn-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+            <div id="todayTransactions" class="transactions-list">
+                <!-- Transactions will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

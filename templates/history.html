@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-transition">
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-history"></i> Transaction History</h1>
+            <p>View and manage all your transactions</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="card">
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="filterDate">Date</label>
+                    <input type="date" id="filterDate" class="form-input">
+                </div>
+                <div class="filter-group">
+                    <label for="filterType">Type</label>
+                    <select id="filterType" class="form-input">
+                        <option value="">All Types</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterStartDate">From</label>
+                    <input type="date" id="filterStartDate" class="form-input">
+                </div>
+                <div class="filter-group">
+                    <label for="filterEndDate">To</label>
+                    <input type="date" id="filterEndDate" class="form-input">
+                </div>
+                <button id="applyFilters" class="btn-primary">
+                    <i class="fas fa-filter"></i> Apply
+                </button>
+                <button id="clearFilters" class="btn-secondary">
+                    <i class="fas fa-times"></i> Clear
+                </button>
+            </div>
+        </div>
+
+        <!-- Transactions List -->
+        <div class="card">
+            <div class="card-header">
+                <h3>All Transactions</h3>
+                <div class="transaction-count">
+                    Total: <span id="totalCount">0</span> transactions
+                </div>
+            </div>
+            <div id="allTransactions" class="transactions-list">
+                <!-- All transactions will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
